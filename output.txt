@@ -1,0 +1,165 @@
+Output on Terminal:
+
+(venv) PS D:\trade_opportunities_api\tests> python test_api.py
+
+============================================================
+Trade Opportunities API - Test Suite
+============================================================
+Base URL: http://127.0.0.1:8000
+Test started: 2025-11-13 02:33:48
+
+[TEST] Root Endpoint (GET /)
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "message": "Welcome to Trade Opportunities API",
+  "version": "1.0.0",
+  "description": "Analyze market data and get trade opportunity insights",
+  "endpoints": {
+    "docs": "/docs",
+    "login": "POST /auth/login",
+    "guest_login": "POST /auth/guest",
+    "logout": "GET /auth/logout",
+    "analyze": "GET /analyze/{sector}",
+    "health": "GET /health"
+  }
+}
+
+[TEST] Health Endpoint (GET /health)
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "status": "healthy",
+  "timestamp": "2025-11-12T21:03:48.250614",
+  "service": "Trade Opportunities API"
+}
+
+--- Authentication Tests ---
+
+[TEST] Guest Login (POST /auth/guest)
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "access_token": "guest_f9c3424bb7dc44e8f8c1ff8950772698",
+  "token_type": "guest",
+  "expires_in": 1800
+}
+
+[TEST] User Login (POST /auth/login)
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImV4cCI6MTc2Mjk4NTAyOH0.eE7cXoOcXGU284r4ET843h8RSKHG5gzdByt_0pnMd3o",        
+  "token_type": "bearer",
+  "expires_in": 3600
+}
+
+[TEST] User Login - Invalid Credentials (POST /auth/login)
+Status: ✓ PASSED
+
+--- Sector Analysis Tests ---
+
+[TEST] Analyze Sector - Pharmaceuticals
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "sector": "pharmaceuticals",
+  "ai_summary": "Gemini API not configured. Showing recent headlines:\n- No live results found for pharmaceuticals.",
+  "news": [
+    {
+      "title": "No live results found for pharmaceuticals.",
+      "url": ""
+    }
+  ],
+  "rate_limit_remaining": 4
+}
+
+[TEST] Analyze Sector - Technology
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "sector": "technology",
+  "ai_summary": "Gemini API not configured. Showing recent headlines:\n- No live results found for technology.",
+  "news": [
+    {
+      "title": "No live results found for technology.",
+      "url": ""
+    }
+  ],
+  "rate_limit_remaining": 3
+}
+
+[TEST] Analyze Sector - Agriculture
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "sector": "agriculture",
+  "ai_summary": "Gemini API not configured. Showing recent headlines:\n- No live results found for agriculture.",
+  "news": [
+    {
+      "title": "No live results found for agriculture.",
+      "url": ""
+    }
+  ],
+  "rate_limit_remaining": 2
+}
+
+[TEST] Analyze Sector - Invalid Sector (GET /analyze/invalidsector)
+Status: ✗ FAILED
+Status Code: 200
+Response: {
+  "sector": "invalidsector",
+  "ai_summary": "Gemini API not configured. Showing recent headlines:\n- No live results found for invalidsector.",
+  "news": [
+    {
+      "title": "No live results found for invalidsector.",
+      "url": ""
+    }
+  ],
+  "rate_limit_remaining": 1
+}
+
+--- Authorization Tests ---
+
+[TEST] Analyze Sector - Without Auth (GET /analyze/pharmaceuticals)
+Status: ✓ PASSED
+
+--- Rate Limiting Tests ---
+
+[TEST] Rate Limiting Test (10 requests/min limit)
+Sending 12 requests...
+Request 1: OK (200)
+Request 2: Rate limited (429)
+
+[TEST] Rate Limiting
+Status: ✓ PASSED
+
+--- Session Tests ---
+
+[TEST] Logout (GET /auth/logout)
+Status: ✓ PASSED
+Status Code: 200
+Response: {
+  "detail": "Logged out"
+}
+
+============================================================
+Test Summary
+============================================================
+
+Total Tests: 7
+Passed: 7
+Failed: 0
+
+Here is the Detailed Results:
+  Root Endpoint: ✓
+  Health Endpoint: ✓
+  Guest Login: ✓
+  User Login: ✓
+  Invalid Login: ✓
+  Analyze Without Auth: ✓
+  Rate Limiting: ✓
+  Analyze Pharmaceuticals: ✓
+  Analyze Technology: ✓
+  Analyze Agriculture: ✓
+(venv) PS D:\trade_opportunities_api\tests> 
